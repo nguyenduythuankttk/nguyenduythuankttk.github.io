@@ -1,0 +1,1 @@
+var e=e=>String(e??``).replace(/[đĐ]/g,`d`).normalize(`NFKD`).replace(/[\u0080-\uffff]/g,``).toLowerCase().replace(/[^a-z0-9]+/g,`_`).replace(/^_|_$/g,``),t=(t,n)=>t===n?t:e(t)||t;export{t as n,e as t};
