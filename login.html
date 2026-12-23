@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="vi">
   <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob: https: https://whoever-armadillo-guidable.ngrok-free.dev http://localhost:8002; media-src &#39;self&#39; blob:; connect-src &#39;self&#39; https://whoever-armadillo-guidable.ngrok-free.dev http://localhost:8002; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;self&#39;">
+
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/san/bump_logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <title>Đăng nhập · SAN Admin</title>
-    <script type="module" crossorigin src="/assets/login-Cxnzak53.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/ui-1sYs15KV.js">
-    <link rel="modulepreload" crossorigin href="/assets/eye-off-CbYnkmXi.js">
+    <script type="module" crossorigin src="/assets/login-Byr-Ax4d.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/ui-C7sNaqKP.js">
     <link rel="modulepreload" crossorigin href="/assets/eye-p1e7Basr.js">
+    <link rel="modulepreload" crossorigin href="/assets/eye-off-CbYnkmXi.js">
+    <link rel="modulepreload" crossorigin href="/assets/key-round-7s96Vbgg.js">
     <link rel="modulepreload" crossorigin href="/assets/mail-D9Cjr4PF.js">
-    <link rel="modulepreload" crossorigin href="/assets/shield-check-BBBDhxJv.js">
-    <link rel="stylesheet" crossorigin href="/assets/login-q6_E9Edb.css">
+    <link rel="stylesheet" crossorigin href="/assets/login-fSeZRmtC.css">
   </head>
   <body>
     <!-- nền: họa tiết rau củ của app (pattern_herbs.webp) làm nhạt trên nền giấy -->
@@ -28,11 +30,10 @@
               <img src="/san/bump_logo.webp" alt="" width="512" height="512" class="size-20 rounded-full short:size-16" />
               <img src="/san/wordmark_bump.webp" alt="SAN" width="629" height="375" class="h-16 w-auto short:h-13" />
             </div>
-            <h1 class="mt-5 text-[2rem] leading-tight short:mt-3">Chào mừng trở lại</h1>
-            <p class="mt-1 text-[15px] leading-relaxed text-balance text-muted">Dùng email và mật khẩu của tài khoản quản trị.</p>
+            <h1 class="mt-5 text-[2rem] leading-tight short:mt-3">Đăng nhập quản trị</h1>
           </div>
 
-          <div id="notice" class="mt-6 space-y-3 empty:hidden short:mt-4"></div>
+          <div id="notice" aria-live="polite" class="mt-6 space-y-3 empty:hidden short:mt-4"></div>
 
           <form id="login-form" novalidate class="mt-7 space-y-5 short:mt-5 short:space-y-4">
             <div>
@@ -56,13 +57,17 @@
               </div>
               <p class="field-error mt-1.5 px-1" data-error="password" role="alert"></p>
             </div>
+            <div id="code-field" hidden>
+              <div class="float-field">
+                <input id="code" name="code" autocomplete="one-time-code" autocapitalize="characters" maxlength="32" placeholder=" " aria-describedby="code-hint" />
+                <label for="code">Mã xác thực</label>
+              </div>
+              <p class="field-error mt-1.5 px-1" data-error="code" role="alert"></p>
+              <p id="code-hint" class="hint mt-1.5 px-1">Mã 6 số trong ứng dụng xác thực, hoặc một mã dự phòng.</p>
+            </div>
             <button type="submit" id="submit" class="btn btn-primary auth-submit"><span id="submit-label">Đăng nhập</span></button>
           </form>
         </div>
-
-        <p class="mt-6 flex items-start gap-2.5 px-2 text-[13px] leading-relaxed text-muted short:mt-4" id="footnote">
-          Tài khoản đăng ký từ ứng dụng có vai trò người dùng thường và không truy cập được trang này.
-        </p>
       </div>
     </main>
   </body>

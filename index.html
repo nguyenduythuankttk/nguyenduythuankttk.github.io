@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="vi">
   <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob: https: https://whoever-armadillo-guidable.ngrok-free.dev http://localhost:8002; media-src &#39;self&#39; blob:; connect-src &#39;self&#39; https://whoever-armadillo-guidable.ngrok-free.dev http://localhost:8002; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;self&#39;">
+
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/san/bump_logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <title>Tổng quan · SAN Admin</title>
-    <script type="module" crossorigin src="/assets/index-C1jOVtAK.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/ui-1sYs15KV.js">
-    <link rel="modulepreload" crossorigin href="/assets/shield-check-BBBDhxJv.js">
-    <link rel="modulepreload" crossorigin href="/assets/layout-CWogsemm.js">
+    <script type="module" crossorigin src="/assets/index-DZNa5Wl-.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/ui-C7sNaqKP.js">
+    <link rel="modulepreload" crossorigin href="/assets/layout-CBeBNjfE.js">
     <link rel="modulepreload" crossorigin href="/assets/eye-off-CbYnkmXi.js">
     <link rel="modulepreload" crossorigin href="/assets/key-round-7s96Vbgg.js">
     <link rel="modulepreload" crossorigin href="/assets/utensils-crossed-C37YfvgG.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-B5GnGoS0.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cj0ynb9J.css">
   </head>
   <body>
     <div id="shell" class="lg:pl-68">
@@ -25,29 +26,29 @@
         </header>
 
         <section class="card relative mx-2 -mt-16 overflow-hidden shadow-float sm:mx-4 sm:-mt-20">
-          <div class="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4">
-            <div class="flex min-w-0 flex-col bg-surface px-5 py-5 sm:px-6">
+          <div class="grid grid-cols-2 gap-px bg-line xl:grid-cols-4">
+            <div class="flex min-w-0 flex-col bg-surface px-3 py-4 sm:px-6 sm:py-5">
               <p class="text-[13px] font-medium text-muted">Máy chủ API</p>
-              <div id="server-value" class="mt-2.5 font-display text-[1.9rem] leading-none font-extrabold tracking-[-0.015em] text-fg tabular sm:text-[2.15rem]"><div class="skeleton h-8 w-28"></div></div>
+              <div id="server-value" class="mt-2.5 font-display text-[1.45rem] leading-none font-extrabold tracking-[-0.015em] text-fg tabular sm:text-[2.15rem]"><div class="skeleton h-8 w-28"></div></div>
               <div id="server-sub" class="mt-2 text-xs leading-relaxed text-muted empty:hidden"></div>
               <div class="mt-auto pt-4 text-[13px]"><button type="button" id="server-recheck" class="link disabled:opacity-50">Kiểm tra lại</button></div>
             </div>
-            <div class="flex min-w-0 flex-col bg-surface px-5 py-5 sm:px-6">
+            <div class="flex min-w-0 flex-col bg-surface px-3 py-4 sm:px-6 sm:py-5">
               <p class="text-[13px] font-medium text-muted">Phiên đăng nhập</p>
-              <div id="session-value" class="mt-2.5 font-display text-[1.9rem] leading-none font-extrabold tracking-[-0.015em] text-fg tabular sm:text-[2.15rem]">—</div>
+              <div id="session-value" class="mt-2.5 font-display text-[1.45rem] leading-none font-extrabold tracking-[-0.015em] text-fg tabular sm:text-[2.15rem]">—</div>
               <div id="session-sub" class="mt-2 text-xs leading-relaxed text-muted"></div>
             </div>
-            <div class="flex min-w-0 flex-col bg-surface px-5 py-5 sm:px-6">
+            <div class="flex min-w-0 flex-col bg-surface px-3 py-4 sm:px-6 sm:py-5">
               <p class="text-[13px] font-medium text-muted">Quán ăn</p>
-              <div id="stores-value" class="mt-2.5 font-display text-[1.9rem] leading-none font-extrabold tracking-[-0.015em] text-fg tabular sm:text-[2.15rem]"><div class="skeleton h-8 w-16"></div></div>
-              <div id="stores-sub" class="mt-2 text-xs leading-relaxed text-muted">Đang có trong hệ thống</div>
-              <div class="mt-auto pt-4 text-[13px]"><a href="/stores/" class="link">Xem danh sách quán</a></div>
+              <div id="stores-value" class="mt-2.5 font-display text-[1.45rem] leading-none font-extrabold tracking-[-0.015em] text-fg tabular sm:text-[2.15rem]"><div class="skeleton h-8 w-16"></div></div>
+              <div id="stores-sub" class="mt-2 text-xs leading-relaxed text-muted empty:hidden"></div>
+              <div class="mt-auto pt-4 text-[13px]"><a href="/stores/" class="link">Danh sách quán</a></div>
             </div>
-            <div class="flex min-w-0 flex-col bg-surface px-5 py-5 sm:px-6">
+            <div class="flex min-w-0 flex-col bg-surface px-3 py-4 sm:px-6 sm:py-5">
               <p class="text-[13px] font-medium text-muted">Món ăn</p>
-              <div id="foods-value" class="mt-2.5 font-display text-[1.9rem] leading-none font-extrabold tracking-[-0.015em] text-fg tabular sm:text-[2.15rem]"><div class="skeleton h-8 w-16"></div></div>
-              <div id="foods-sub" class="mt-2 text-xs leading-relaxed text-muted">Đang có trong hệ thống</div>
-              <div class="mt-auto pt-4 text-[13px]"><a href="/foods/" class="link">Mở danh sách món</a></div>
+              <div id="foods-value" class="mt-2.5 font-display text-[1.45rem] leading-none font-extrabold tracking-[-0.015em] text-fg tabular sm:text-[2.15rem]"><div class="skeleton h-8 w-16"></div></div>
+              <div id="foods-sub" class="mt-2 text-xs leading-relaxed text-muted empty:hidden"></div>
+              <div class="mt-auto pt-4 text-[13px]"><a href="/foods/" class="link">Danh sách món</a></div>
             </div>
           </div>
         </section>
@@ -61,7 +62,7 @@
 
         <section class="card mt-8">
           <div class="px-5 pt-5 sm:px-6 sm:pt-6">
-            <h2 class="text-[1.375rem] leading-tight text-fg">Việc thường làm</h2>
+            <h2 class="text-[1.375rem] leading-tight text-fg">Thao tác nhanh</h2>
           </div>
           <ul id="actions" class="px-2 pt-2 sm:px-3"></ul>
           <div class="mx-5 mt-3 grid gap-5 border-t border-line pt-5 pb-6 sm:mx-6 sm:grid-cols-2">
