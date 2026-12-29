@@ -1,0 +1,48 @@
+import{F as e,J as t,P as n,X as r,a as i,b as a,f as o,j as s,q as c,w as l,z as u}from"../ui-CZqDZ9Lt.js";import{i as d,l as f,n as p,r as m,s as h,t as g}from"../chart-DrrFByu7.js";import{n as _}from"../layout-Cvbqif9P.js";d.register(g,p,m,h,f),d.defaults.font.family=`'Roboto Condensed', ui-sans-serif, system-ui, sans-serif`,d.defaults.color=`#141a1b`,_(`stats`);var v=`#3f6150`,y=`rgba(63, 97, 80, 0.38)`,b=`rgba(20, 26, 27, 0.10)`,x=document.getElementById(`range`),S=document.getElementById(`stats`),C=[],w=e=>`${Math.round(e*1e3)/10}%`,T=e=>`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`,E=e=>e.split(`-`).reverse().join(`/`),D=new URLSearchParams(location.search),O=new Date;x.elements.to.value=D.get(`to`)??T(O),x.elements.from.value=D.get(`from`)??T(new Date(O.getFullYear(),O.getMonth(),O.getDate()-29));var k=()=>({from:x.elements.from.value,to:x.elements.to.value});function A(){let{from:e,to:t}=k();x.elements.to.setCustomValidity(e&&t&&e>t?`Ngày kết thúc phải từ ngày bắt đầu trở đi.`:``)}x.addEventListener(`input`,A),A(),x.addEventListener(`submit`,e=>{e.preventDefault(),A(),x.reportValidity()&&(history.replaceState(null,``,`?${new URLSearchParams(k())}`),z())}),x.querySelector(`[data-export]`).addEventListener(`click`,async e=>{if(A(),!x.reportValidity())return;let i=e.currentTarget;n(i,!0);try{let e=await t(`/admin/feedback/export`,{query:{...k(),max_confidence:x.elements.max_confidence.value}}),n=Object.assign(document.createElement(`a`),{href:URL.createObjectURL(e),download:`phan-hoi-ai_${k().from}_${k().to}.zip`});n.click(),URL.revokeObjectURL(n.href),u(`Đã tải dữ liệu phản hồi`)}catch(e){u(r(e),`danger`)}n(i,!1)});var j=(e,t,n=``)=>a`
+  <div class="card p-4 sm:p-5">
+    <p class="text-sm text-muted">${e}</p>
+    <p class="mt-1 font-display text-3xl font-bold tabular text-fg">${t}</p>
+    ${n&&a`<p class="mt-1 text-xs text-muted">${n}</p>`}
+  </div>`,M=(e,t,n,r=`Xem bảng số`)=>a`
+  <section class="card p-5 sm:p-6">
+    <h2 class="text-[1.375rem] leading-tight text-fg">${e}</h2>
+    ${t&&a`<p class="mt-1 text-sm text-muted">${t}</p>`}
+    <div class="relative mt-4 h-64"><canvas data-chart="${n}" role="img" aria-label="${e}"></canvas></div>
+    <details class="mt-3 text-sm"><summary class="cursor-pointer text-muted">${r}</summary><div data-table="${n}"></div></details>
+  </section>`,N=(e,t)=>a`<div class="overflow-x-auto"><table class="mt-2 w-full text-left tabular">
+  <thead><tr>${t.map(e=>a`<th class="border-b border-line py-1.5 pr-4 font-semibold">${e}</th>`)}</tr></thead>
+  <tbody>${e.map(e=>a`<tr>${e.map(e=>a`<td class="border-b border-line py-1.5 pr-4">${e}</td>`)}</tr>`)}</tbody></table></div>`;function P(e,t,n){let r=new Map(e.map(e=>[e.date,e.count])),i=[],[o,s]=t.split(`-`).map(Number),[c,l]=n.split(`-`).map(Number);for(let e=new Date(o,s-1,1);e<=new Date(c,l-1,1);e.setMonth(e.getMonth()+1)){let t=e.getFullYear(),n=e.getMonth(),o=[...Array((e.getDay()+6)%7).fill(0),...Array.from({length:new Date(t,n+1,0).getDate()},(e,t)=>t+1)];for(;o.length%7;)o.push(0);let s=e=>{if(!e)return a`<td class="h-14 border border-line"></td>`;let i=r.get(T(new Date(t,n,e)));return a`<td class="relative h-14 border border-line text-center ${i?`bg-primary-soft`:``}">
+        <span class="absolute left-1.5 top-1 text-[11px] leading-none ${i==null?`text-muted/50`:`text-muted`}">${e}</span>
+        ${i!=null&&a`<span class="inline-block pt-2.5 font-display text-lg ${i?`font-bold text-fg`:`text-muted`}">${i}<span class="sr-only"> lượt</span></span>`}
+      </td>`};i.push(a`<table class="w-full table-fixed border-collapse tabular">
+      <caption class="mb-2 text-left font-display font-semibold text-fg">Tháng ${n+1}/${t}</caption>
+      <thead><tr>${[`T2`,`T3`,`T4`,`T5`,`T6`,`T7`,`CN`].map(e=>a`<th class="pb-1 text-xs font-semibold text-muted">${e}</th>`)}</tr></thead>
+      <tbody>${Array.from({length:o.length/7},(e,t)=>a`<tr>${o.slice(t*7,t*7+7).map(s)}</tr>`)}</tbody></table>`)}return a`<div class="mt-3 grid gap-6 md:grid-cols-2">${i}</div>`}var F=[[`name`,`Món`],[`scans`,`Lượt quét`],[`predicted`,`AI đoán`],[`mean_confidence`,`Độ tin cậy TB`],[`unsure`,`Chưa rõ`],[`confirmed`,`Đã xác nhận`],[`wrong`,`Báo sai`],[`wrong_rate`,`Tỉ lệ báo sai`],[`missed`,`AI đoán nhầm`]];function I(e,t,n=`scans`,r=!0,i=!1){let o=r?-1:1,c=[...t].sort((e,t)=>(e[n]==null)-(t[n]==null)||(n===`name`?e.name.localeCompare(t.name,`vi`):e[n]-t[n])*o||t.scans-e.scans),l=(e,t)=>t===`wrong_rate`?e.wrong_rate==null?`—`:w(e.wrong_rate):t===`mean_confidence`?e.predicted?e.mean_confidence.toFixed(2):`—`:e[t];s(e,a`<div class="mt-4 overflow-x-auto"><table class="w-full min-w-[46rem] text-sm tabular">
+      <thead><tr>${F.map(([e,t])=>a`<th aria-sort="${e===n?r?`descending`:`ascending`:`none`}" class="border-b border-line-strong py-2 pr-3 font-semibold ${e===`name`?`text-left`:`text-right`}">
+        <button type="button" data-sort="${e}" class="cursor-pointer whitespace-nowrap hover:text-primary ${e===n?`text-fg`:`text-muted`}">${t}${e===n?r?` ↓`:` ↑`:``}</button></th>`)}</tr></thead>
+      <tbody>${c.map(e=>a`<tr>${F.map(([t])=>a`<td class="border-b border-line py-2 pr-3 ${t===`name`?`text-left font-semibold text-fg`:`text-right`}">${l(e,t)}</td>`)}</tr>`)}</tbody></table></div>`),e.querySelectorAll(`[data-sort]`).forEach(i=>i.addEventListener(`click`,()=>I(e,t,i.dataset.sort,i.dataset.sort===n?!r:i.dataset.sort!==`name`,!0))),i&&e.querySelector(`[data-sort="${n}"]`).focus()}function L(e,t,n,{horizontal:r=!1,unit:i=`lượt`}={}){let a=S.querySelector(`[data-chart="${e}"]`);C.push(new d(a,{type:`bar`,data:{labels:t,datasets:n.map(e=>({backgroundColor:v,borderRadius:4,borderSkipped:`start`,maxBarThickness:36,...e}))},options:{indexAxis:r?`y`:`x`,maintainAspectRatio:!1,animation:!1,interaction:{mode:`index`},plugins:{legend:{display:!1},tooltip:{callbacks:{label:e=>`${e.dataset.label?`${e.dataset.label}: `:``}${e.formattedValue} ${i}`}}},scales:{[r?`x`:`y`]:{stacked:!0,beginAtZero:!0,ticks:{precision:0},grid:{color:b},border:{display:!1}},[r?`y`:`x`]:{stacked:!0,grid:{display:!1}}}}}))}var R=0;async function z(){let t=++R,n;C.splice(0).forEach(e=>e.destroy()),s(S,l(`Đang tính số liệu…`));try{n=await c(`/admin/stats/scans`,{query:k()})}catch(n){t===R&&e(S,n,z);return}if(t!==R)return;if(!n.total)return s(S,a`<section class="card">${o({art:`bowl`,title:`Chưa có lượt quét nào`,description:`Chọn khoảng ngày khác.`})}</section>`);let r=Object.entries(n.by_source).sort((e,t)=>t[1]-e[1]);s(S,a`<div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        ${j(`Tổng lượt quét`,n.total,r.map(([e,t])=>`${e} ${t}`).join(` · `))}
+        ${j(`Nhận diện được`,w(n.recognized_rate),`${n.recognized} lượt · ${n.not_recognized} "Chưa rõ"`)}
+        ${n.catalog_mismatches>0?i(`${n.catalog_mismatches} lượt có nhãn AI chưa khớp danh mục. Kiểm tra cột Label của món và model đang dùng; các lượt thiếu hạng 1 được tính là “Chưa rõ”.`,`warning`):``}
+        ${j(`Báo sai món`,n.correction_rate==null?`—`:w(n.correction_rate),`${n.corrections.reduce((e,t)=>e+t.count,0)} / ${n.confirmed} lượt đã xác nhận`)}
+        ${j(`Bấm Quét → chốt món`,n.duration?`${n.duration.median_s} s`:`—`,n.duration?`trung vị · trung bình ${n.duration.mean_s} s · ${n.duration.count} lượt`:`chưa có lượt nào ghi lúc bấm Quét`)}
+      </div>
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="min-w-0 lg:col-span-2">${M(`Lượt quét theo ngày`,`${E(n.from)} → ${E(n.to)}`,`day`,`Xem lịch theo ngày`)}</div>
+        ${M(`Độ tin cậy của món hạng 1`,`Đậm: nhận ra món. Nhạt: "Chưa rõ", dưới ngưỡng của bản AI lúc quét`,`conf`)}
+        ${M(`Top 10 món`,`Món đã xác nhận; chưa xác nhận thì món hạng 1 khi nhận diện được`,`top`)}
+      </div>
+      <section class="card mt-6 p-5 sm:p-6">
+        <h2 class="text-[1.375rem] leading-tight text-fg">Theo từng món</h2>
+        <details class="mt-1 text-sm text-muted">
+          <summary class="cursor-pointer">Cách đọc các chỉ số</summary>
+          <p class="mt-2">“AI đoán” tính các lượt món đứng đầu. Lượt dưới ngưỡng của bản AI lúc quét được tính là “Chưa rõ”; mỗi bản AI có ngưỡng riêng.
+          Tỉ lệ báo sai là số lượt báo sai chia cho số lượt đã xác nhận khi AI đoán món này.
+          “AI đoán nhầm” đếm lượt người dùng chọn món này khi AI đoán món khác.</p>
+        </details>
+        ${n.by_food.length?a`<div data-foods></div>`:a`<p class="mt-3 text-sm text-muted">Chưa có món nào trong khoảng này.</p>`}
+      </section>
+      <section class="card mt-6 p-5 sm:p-6">
+        <h2 class="text-[1.375rem] leading-tight text-fg">Cặp báo sai món</h2>
+        ${n.corrections.length?N(n.corrections.map(e=>[e.predicted.name,e.actual.name,e.count]),[`AI đoán`,`Người dùng chọn`,`Số lần`]):a`<p class="mt-3 text-sm text-muted">Chưa có lần báo sai nào trong khoảng này.</p>`}
+      </section>`);let u=n.confidence_histogram.map(e=>`${e.from.toFixed(1)}–${e.to.toFixed(1)}`),d=e=>e.count-e.recognized;L(`day`,n.by_day.map(e=>e.date.slice(5).split(`-`).reverse().join(`/`)),[{data:n.by_day.map(e=>e.count)}]),L(`conf`,u,[{label:`Nhận ra`,data:n.confidence_histogram.map(e=>e.recognized)},{label:`Chưa rõ`,data:n.confidence_histogram.map(d),backgroundColor:y}]),L(`top`,n.top_foods.map(e=>e.name),[{data:n.top_foods.map(e=>e.count)}],{horizontal:!0}),s(S.querySelector(`[data-table="day"]`),P(n.by_day,n.from,n.to)),s(S.querySelector(`[data-table="conf"]`),N(n.confidence_histogram.map((e,t)=>[u[t],e.recognized,d(e),e.count]),[`Độ tin cậy`,`Nhận ra`,`Chưa rõ`,`Lượt`])),n.by_food.length&&I(S.querySelector(`[data-foods]`),n.by_food),s(S.querySelector(`[data-table="top"]`),N(n.top_foods.map(e=>[e.name,e.count]),[`Món`,`Lượt`]))}z();

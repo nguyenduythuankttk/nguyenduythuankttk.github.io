@@ -1,0 +1,1 @@
+var e=e=>e.results?.find(e=>e.rank===1),t=t=>{let n=e(t);return t.recognized&&n&&(t.confirmed_food_id??n.food_id)===n.food_id?n:void 0},n=e=>e.recognized?e.food?.names?.vi||`Món đã xoá`:`Chưa rõ món`;export{n,e as r,t};

@@ -3,19 +3,21 @@
   <head>
     <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob: https: https://whoever-armadillo-guidable.ngrok-free.dev http://localhost:8002; media-src &#39;self&#39; blob:; connect-src &#39;self&#39; https://whoever-armadillo-guidable.ngrok-free.dev http://localhost:8002; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;self&#39;">
 
+    <style id="page-transitions">@view-transition { navigation: auto; }</style>
+
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/san/bump_logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <title>Hồ sơ của tôi · SAN Admin</title>
-    <script type="module" crossorigin src="/assets/profile/index-D1LMZOzr.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/ui-C7sNaqKP.js">
+    <script type="module" crossorigin src="/assets/profile/index-14y9ZvuY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/ui-CZqDZ9Lt.js">
     <link rel="modulepreload" crossorigin href="/assets/copy-B2HtL21e.js">
     <link rel="modulepreload" crossorigin href="/assets/mail-D9Cjr4PF.js">
     <link rel="modulepreload" crossorigin href="/assets/phone-CmShX13n.js">
-    <link rel="modulepreload" crossorigin href="/assets/layout-CBeBNjfE.js">
+    <link rel="modulepreload" crossorigin href="/assets/layout-Cvbqif9P.js">
     <link rel="modulepreload" crossorigin href="/assets/browser-x0lofp2l.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DJtSUV7U.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-D_GmiUlb.css">
   </head>
   <body>
     <div id="shell" class="lg:pl-68">
@@ -35,7 +37,7 @@
               <div id="avatar"></div>
               <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
               <button type="button" id="avatar-button" class="btn btn-secondary btn-sm mt-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>Đổi ảnh đại diện</button>
-              <p id="avatar-error" class="mt-2 text-xs font-medium text-danger empty:hidden" role="alert"></p>
+              <p id="avatar-error" class="mt-2 text-xs font-medium wrap-anywhere text-danger empty:hidden" role="alert"></p>
               <p id="card-name" class="mt-4 font-display text-xl font-extrabold text-fg"></p>
               <div id="card-role" class="mt-2"></div>
               <dl id="card-contact" class="mt-6 w-full space-y-3 border-t border-line pt-5 text-left text-sm"></dl>
@@ -48,7 +50,7 @@
               <h2 class="text-[1.375rem] leading-tight text-fg">Chỉnh sửa thông tin</h2>
             </div>
             <form id="profile-form" novalidate class="space-y-5 p-5 sm:p-6">
-              <div id="form-error" class="empty:hidden"></div>
+              <div id="form-error" class="scroll-my-24 empty:hidden"></div>
               <div class="grid gap-5 md:grid-cols-2">
                 <div class="flex min-w-0 flex-col gap-1.5">
                   <label for="profile-username" class="label">Tên hiển thị<span class="ml-0.5 text-danger" aria-hidden="true">*</span></label>
@@ -89,7 +91,7 @@
             </div>
             <form id="password-form" novalidate class="space-y-5 p-5 sm:p-6">
               <input type="text" name="username" autocomplete="username" hidden />
-              <div id="password-error" class="empty:hidden"></div>
+              <div id="password-error" class="scroll-my-24 empty:hidden"></div>
               <div class="grid gap-5 md:grid-cols-2">
                 <div class="flex min-w-0 flex-col gap-1.5">
                   <label for="new-password" class="label">Mật khẩu mới<span class="ml-0.5 text-danger" aria-hidden="true">*</span></label>
